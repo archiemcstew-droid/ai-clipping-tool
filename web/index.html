@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101110">
+    <title>Barber — Local Clip Studio</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Barber home">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>barber<span class="brand-dot">.</span></span>
+      </a>
+      <div class="local-badge"><span class="status-dot"></span> Runs on this Mac</div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">YOUR LOCAL CLIP STUDIO</p>
+        <h1>Find the moment.<br><span>Cut it clean.</span></h1>
+        <p class="intro-copy">Pick a video, give Barber a timestamped transcript, and export a clip. Your video and transcript stay on this computer.</p>
+      </section>
+
+      <section class="setup-card" aria-labelledby="setup-title">
+        <div class="setup-heading">
+          <div>
+            <p class="eyebrow">LOCAL TOOLS</p>
+            <h2 id="setup-title">One-time setup</h2>
+          </div>
+          <button class="text-button" id="refresh-status" type="button">Check again</button>
+        </div>
+        <div class="tool-status">
+          <div class="tool-row">
+            <span class="tool-icon">01</span>
+            <div class="tool-copy"><strong>FFmpeg</strong><span>Video cutting and export</span></div>
+            <span class="pill" id="ffmpeg-status">Checking…</span>
+          </div>
+          <div class="tool-row">
+            <span class="tool-icon">02</span>
+            <div class="tool-copy"><strong>Ollama</strong><span>Local AI — no API key or usage fee</span></div>
+            <span class="pill" id="ollama-status">Checking…</span>
+          </div>
+        </div>
+        <p class="setup-help" id="setup-help">On Mac, install <a href="https://ffmpeg.org/" target="_blank" rel="noreferrer">FFmpeg</a> and <a href="https://ollama.com/download/mac" target="_blank" rel="noreferrer">Ollama</a>. Then open Ollama and run <code>ollama pull qwen2.5:3b</code> in Terminal.</p>
+      </section>
+
+      <section class="workflow-card" aria-labelledby="video-title">
+        <div class="section-title">
+          <span class="step-number">1</span>
+          <div><h2 id="video-title">Choose your video</h2><p>Video stays on your Mac; it is not uploaded to a server.</p></div>
+        </div>
+        <label class="dropzone" id="dropzone" for="video-file">
+          <input id="video-file" type="file" accept="video/*,.mkv,.avi">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <strong id="upload-title">Choose a video to get started</strong>
+          <span id="upload-subtitle">MP4, MOV, M4V, MKV, WebM, or AVI</span>
+          <span class="progress-track" id="upload-progress-track" hidden><span id="upload-progress"></span></span>
+        </label>
+        <div class="video-preview" id="video-preview" hidden>
+          <video id="video-player" controls preload="metadata"></video>
+          <div class="video-meta"><strong id="video-name"></strong><button class="text-button" id="change-video" type="button">Change video</button></div>
+        </div>
+      </section>
+
+      <section class="workflow-card" aria-labelledby="transcript-title">
+        <div class="section-title">
+          <span class="step-number">2</span>
+          <div><h2 id="transcript-title">Add a timestamped transcript</h2><p>Paste a transcript with timecodes so clip boundaries can be accurate.</p></div>
+        </div>
+        <label class="visually-hidden" for="transcript">Timestamped transcript</label>
+        <textarea id="transcript" rows="9" placeholder="00:00:00 Host: Welcome back, today we are talking about…&#10;00:00:08 Guest: I found something surprising…&#10;00:00:16 Host: What happened next?&#10;00:00:21 Guest: And that’s when everything changed."></textarea>
+        <div class="transcript-footer"><span>Use HH:MM:SS or MM:SS timecodes. Transcript goes only to Ollama running on this Mac.</span><span id="transcript-count">0 / 24,000</span></div>
+      </section>
+
+      <section class="workflow-card" aria-labelledby="analyze-title">
+        <div class="section-title">
+          <span class="step-number">3</span>
+          <div><h2 id="analyze-title">Find the best moments</h2><p>Barber ranks complete, engaging moments from your transcript.</p></div>
+        </div>
+        <div class="analyze-controls">
+          <label class="model-select-label" for="model-select">Local model</label>
+          <select id="model-select" disabled><option>Checking Ollama…</option></select>
+          <button class="primary-button" id="analyze-button" type="button" disabled><span>Find clip ideas</span><span aria-hidden="true">→</span></button>
+        </div>
+        <p class="error-message" id="error-message" role="alert" hidden></p>
+        <div class="results" id="results" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer><span>Barber is free and local-first.</span><span>Videos, transcripts, and exports stay on this computer.</span></footer>
+  </body>
+</html>

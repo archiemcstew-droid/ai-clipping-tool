@@ -7,6 +7,8 @@ description: Selects and shapes source video into engaging, self-contained short
 
 Use this skill when turning long-form video or recordings into short clips, or when preparing a clip plan for an editor.
 
+When using this repository's local Barber app, provide a timestamped transcript for analysis, then export selected suggestions through the app. It currently does not transcribe video audio automatically.
+
 ## Workflow
 
 1. Review the available video and any transcript or captions. Use the full source when available; if access is partial, state what was reviewed.
