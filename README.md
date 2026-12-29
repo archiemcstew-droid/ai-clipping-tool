@@ -18,22 +18,18 @@ Install FFmpeg with Homebrew:
 brew install ffmpeg
 ```
 
-Open Ollama, then download the free model once:
-
-```sh
-ollama pull qwen2.5:3b
-```
-
 ## Run Barber
 
-Download and unzip this repository, then double-click `start-mac.command`. If macOS blocks the downloaded script, open Terminal in the unzipped folder and run:
+Download and unzip this repository, then double-click `start-mac.command`. The first run guides you through any missing setup: it opens Ollama's official Mac download page if Ollama is missing, offers to install FFmpeg through Homebrew, starts Ollama, and downloads the free `qwen2.5:3b` model. You'll need to approve those installation steps yourself.
+
+If macOS blocks the downloaded script, open Terminal in the unzipped folder and run:
 
 ```sh
 chmod +x start-mac.command
 ./start-mac.command
 ```
 
-Barber opens at <http://127.0.0.1:8765>. Keep the Terminal window open while using it; press `Ctrl+C` there to stop the server.
+Barber opens at <http://127.0.0.1:8765>. Keep the Terminal window open while using it; press `Ctrl+C` there to stop the server. If Ollama or FFmpeg was installed during setup, run the launcher again after the installation completes.
 
 ## Make a clip
 
